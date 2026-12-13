@@ -1,0 +1,108 @@
+.section.markets {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+  grid-template-rows: auto auto;
+  column-gap: 4vw;
+  padding-block: clamp(58px,6vw,120px);
+  overflow: hidden;
+  background: #fff;
+}
+
+.market-intro {align-self:end}
+.market-intro p {max-width:25em; margin-top:1.35em; text-wrap:pretty}
+.market-index {align-self:start; margin-top:clamp(24px,2.5vw,52px)}
+.market-index button {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:1em;
+  text-align:left;
+  border-top:1px solid var(--line);
+  padding:.68em 0;
+  font:560 clamp(19px,1.7vw,34px)/1.22 var(--display);
+  letter-spacing:-.04em;
+  transition:color .25s;
+}
+.market-index button:last-child {border-bottom:1px solid var(--line)}
+.market-index button svg:first-child {width:1.6em;height:1.3em;fill:currentColor;opacity:.65}
+.market-index button svg:last-child {margin-left:auto;color:#888b88;transition:transform .3s,color .3s}
+.market-index .is-active {color:var(--copper)}
+.market-index .is-active svg:first-child {opacity:1}
+.market-index .is-active svg:last-child {color:var(--orange);transform:rotate(45deg) scale(1.15)}
+
+.market-art {
+  grid-column:2;
+  grid-row:1/3;
+  align-self:center;
+  margin:-4vw calc(-1 * var(--gutter)) -4vw -3vw;
+}
+.market-map {display:block;width:100%;height:auto;max-height:max(450px,79svh);overflow:visible}
+.market-map path {stroke-linejoin:round}
+.market-neighbours {
+  fill:#eff0ed;
+  stroke:white;
+  stroke-width:1.6;
+  mask-image:radial-gradient(ellipse 51% 54% at 52% 50%, black 58%, transparent 100%);
+}
+.market-land {cursor:pointer}
+.market-land path:first-child {fill:#f1e1d5;transition:fill .32s}
+.market-land path:last-child {stroke:#ce997c;stroke-width:1.2;transition:opacity .32s}
+.market-home {fill:#efb395;stroke:var(--orange);stroke-width:1.55}
+.market-route {
+  fill:none;
+  stroke:var(--copper);
+  stroke-linecap:round;
+  stroke-width:2.7;
+  stroke-dasharray:1;
+  pointer-events:none;
+  animation:draw-route .75s cubic-bezier(.31,.7,.24,1) both;
+}
+.market-marker {cursor:pointer}
+.market-dot {fill:var(--copper);stroke:white;stroke-width:2.3}
+.market-ring {fill:none;stroke:var(--orange);stroke-width:1.5;opacity:0;transition:opacity .3s}
+.market-map text {
+  fill:var(--ink);
+  font-size:17px;
+  font-weight:580;
+  stroke:#fff;
+  stroke-width:4.5;
+  stroke-opacity:.88;
+  stroke-linejoin:round;
+  paint-order:stroke;
+  letter-spacing:-.03em;
+  user-select:none;
+  transition:fill .3s;
+}
+.market-origin text {fill:#9e3615;font-weight:750; font-size:19px}
+.market-map.has-selection .market-land:not(.is-active) path:first-child {fill:#e3e5df}
+.market-map.has-selection .market-land:not(.is-active) path:last-child {opacity:.28}
+.market-map.has-selection .market-marker:not(.is-active) .market-dot {fill:#858780}
+.market-map.has-selection .market-marker:not(.is-active) text {fill:#62645e}
+.market-map .market-land.is-active path:first-child {fill:#eea47d}
+.market-map .market-marker.is-active .market-ring {opacity:1}
+.market-map .market-marker.is-active text {fill:#9e3615;font-weight:740}
+@keyframes draw-route {from{stroke-dashoffset:1} to{stroke-dashoffset:0}}
+
+@media (max-width:1060px) {
+  .market-art {margin-left:-4vw}
+  .market-map text {font-size:21px}
+  .market-index button {padding:.65em 0}
+}
+@media (max-width:760px) {
+  .section.markets {display:flex;flex-direction:column;padding-block:48px}
+  .market-intro,.market-index {align-self:stretch}
+  .market-art {align-self:center;order:0;width:min(102vw,560px);margin:12px 0 18px}
+  .market-index {order:1;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:0}
+  .market-index button {font-size:clamp(16px,3.8vw,20px);min-height:50px;gap:.62em}
+  .market-index button:last-child {border-bottom:none}
+  .market-index button svg:last-child {display:none}
+  .market-map text {font-size:22px;stroke-width:5}
+}
+@media (max-width:370px) {
+  .market-index {column-gap:12px}
+  .market-index button {font-size:15px;gap:.5em}
+  .market-index button svg:first-child {width:1.4em}
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-route {animation:none}
+}

@@ -1,0 +1,53 @@
+.cable-model,.cable-still {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cable-model {mask-image:linear-gradient(to right, transparent,black 2.4%)}
+.cable-shadow {
+  position:absolute;
+  inset:87% -12% -8% 14%;
+  background:radial-gradient(ellipse at 56% 50%,#3d302525,transparent 67%);
+  transform:rotate(1.5deg);
+}
+.cable-photos {position:absolute;inset:0;overflow:hidden;mix-blend-mode:multiply;perspective:1050px}
+.cable-still {visibility:hidden;transform-origin:70% 65%}
+.cable-still[data-frame="incoming"] {visibility:visible}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cable {--pin-time:1260ms}
+  .cable:has(.cable-photos) {--pin-time:680ms}
+  .cable-shadow {animation:shadow-land 1s cubic-bezier(.2,.7,.28,1) backwards}
+  .cable-still[data-frame="incoming"] {z-index:1;animation:replace-cable .88s cubic-bezier(.57,.03,.18,1) backwards}
+  .cable-still[data-frame="outgoing"] {visibility:visible}
+  .cable-photos[data-intro="true"] .cable-still[data-frame="incoming"] {animation:slide-from-right 1.02s cubic-bezier(.22,.72,.24,1) backwards}
+  .cable-notes .lower { --stagger: 90ms }
+  .cable-notes .callout { --start: calc(var(--pin-time) + var(--stagger, 0ms)) }
+  .cable-notes .pin {
+    animation: seat-pin 340ms var(--start) cubic-bezier(.24,1.45,.55,1) backwards;
+  }
+  /* Clip the full SVG so a non-scaling stroke can't leave a dash at wide sizes. */
+  .cable-notes .callout svg {
+    animation: trace-leader 370ms calc(var(--start) + 60ms) cubic-bezier(.42,0,.22,1) backwards;
+  }
+  .cable-notes .label {
+    animation: label-in 340ms calc(var(--start) + 265ms) cubic-bezier(.16,.84,.26,1) backwards;
+  }
+}
+
+@keyframes shadow-land {
+  from {opacity:0;translate:70% 0;scale:.7}
+}
+@keyframes slide-from-right {
+  from {transform:translate3d(110%,6%,-120px) rotateY(-45deg) rotateZ(10deg)}
+}
+@keyframes replace-cable {
+  from {clip-path:polygon(144% 0,144% 0,100% 100%,100% 100%)}
+  to {clip-path:polygon(0 0,144% 0,100% 100%,-44% 100%)}
+}
+@keyframes seat-pin {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.12) }
+}
+@keyframes trace-leader {
+  from { visibility:hidden; clip-path:inset(0 100% 0 0) }
+  to { visibility:visible; clip-path:inset(0) }
+}
+@keyframes label-in {
+  from { opacity: 0; translate: 0 .6em }
+}
