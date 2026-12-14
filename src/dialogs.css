@@ -1,4 +1,4 @@
-dialog {border:none;padding:0;border-radius:16px;max-height:91svh;max-width:92vw;background:#fff;color:var(--ink);overscroll-behavior:contain}
+dialog {border:none;padding:0;border-radius:var(--card-radius);max-height:91svh;max-width:92vw;background:#fff;color:var(--ink);overscroll-behavior:contain}
 dialog:focus-visible {outline:none}
 dialog::backdrop {background:rgba(15,15,14,.6);backdrop-filter:blur(5px)}
 dialog[open] {animation:rise .32s both}
@@ -7,7 +7,7 @@ dialog[open] {animation:rise .32s both}
 .modal-inner .close:hover {background:var(--ink);color:white}
 .details {width:min(1100px,92vw)}
 .product-detail {display:grid;grid-template-columns:41% 59%}
-.detail-image {position:relative;display:grid;align-items:center;justify-items:end;background:var(--paper);overflow:hidden}
+.detail-image {position:relative;display:grid;align-items:center;justify-items:end;background:var(--paper);overflow:hidden;border-radius:var(--card-radius)}
 .detail-image img {mix-blend-mode:multiply;width:96%}
 .detail-image small {display:block;margin-top:4px;font-size:12px;color:var(--gray)}
 .detail-image.sample img {height:100%;width:100%;object-fit:cover;position:absolute}

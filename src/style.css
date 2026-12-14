@@ -8,6 +8,7 @@
   --gray: #5e605f;
   --paper: #f7f7f5;
   --line: #dbdbd7;
+  --card-radius: clamp(20px, 1.65vw, 32px);
   --display: 'Manrope Variable', Arial, sans-serif;
   --gutter: clamp(25px, 5.55vw, 154px);
   --header: clamp(80px, 6.9vw, 116px);
