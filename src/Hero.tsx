@@ -43,10 +43,12 @@ export function Header({setLang, browse}:{setLang:(value:Lang)=>void,browse:Brow
   return <header ref={header} onClick={e=>{if((e.target as Element).closest('a')) setMenu(null)}}>
     <Logo/>
     <nav className={'nav ' + (menu==='mobile'?'open':'')}>
-      {nav.map(([id,label])=>
-        <a className="nav-item" key={id} href={'#'+id} aria-current={active===id?'location':undefined}
-          onClick={id==='catalogue'?browse:undefined}>{label}</a>)}
-      <a className="mobile-contact nav-item" href="#contact" aria-current={active==='contact'?'location':undefined}>{contact}<ArrowUpRight size={22}/></a>
+      <div className="nav-links">
+        {nav.map(([id,label])=>
+          <a className="nav-item" key={id} href={'#'+id} aria-current={active===id?'location':undefined}
+            onClick={id==='catalogue'?browse:undefined}>{label}</a>)}
+        <a className="mobile-contact nav-item" href="#contact" aria-current={active==='contact'?'location':undefined}>{contact}<ArrowUpRight size={22}/></a>
+      </div>
     </nav>
     <div className="tools">
       <div className="menu-wrap">
