@@ -105,6 +105,7 @@ header {position:sticky;top:0; z-index:10; height:var(--header);display:flex;ali
 .lower .label {left:auto;bottom:auto;top:5.4vw;right:calc(10vw + 10px);transform:translateY(-50%)}
 .hero-bottom {height:var(--bottom);padding:0 var(--gutter) 2.1svh;display:flex;justify-content:flex-end;align-items:center;animation-delay:.27s;position:relative;z-index:2}
 .steps {gap:10px}
+.autoplay svg {width:34%}
 .progress {gap:1.1em;font-size:clamp(13px,1vw,18px);font-weight:570;letter-spacing:-.01em;margin-right:1em;font-variant-numeric:tabular-nums}
 .progress b {font-weight:450;opacity:.57}
 .progress span {width:clamp(66px,7.25vw,157px);height:2px;background:#dadbd8}
@@ -147,8 +148,8 @@ header {position:sticky;top:0; z-index:10; height:var(--header);display:flex;ali
   .lower .label {left:auto;right:calc(15vw + 6px);top:8.5vw;bottom:auto}
   .hero-bottom {padding-bottom:0}
   .hero-bottom .steps {width:100%}
-  .hero-bottom .progress {margin-right:auto}
-  .hero-bottom .progress span {width:clamp(76px,30vw,180px)}
+  .hero-bottom .progress {flex:1;max-width:240px;margin-right:auto;padding-right:12px}
+  .hero-bottom .progress span {flex:1;width:auto}
   .steps {gap:8px}
   .round {height:44px}
   .progress {gap:10px;margin-right:7px}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, Pause, Play, X } from 'lucide-react'
 import { languages, products, type Lang } from './catalog'
 import { Logo, Kicker, useText, Steps } from './shared'
 import { cableRenderer } from './cable/renderer'
@@ -126,10 +126,36 @@ function CableStudy({index}:{index:number}) {
   </div>
 }
 
-export function Hero({browse}:{browse:Browse}) {
+export function Hero({browse,blocked}:{browse:Browse,blocked:boolean}) {
   const {t}=useText()
   const [index,setIndex]=useState(0)
+  const [playing,setPlaying]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [visible,setVisible]=useState(false)
+  const art=useRef<HTMLDivElement>(null)
   const start=useRef<{x:number,y:number}|null>(null)
+
+  useEffect(()=>{
+    let inView=false
+    const update=()=>setVisible(inView&&!document.hidden)
+    const observer=new IntersectionObserver(([entry])=>{
+      inView=entry.intersectionRatio>=.25
+      update()
+    },{threshold:.25})
+    observer.observe(art.current!)
+    document.addEventListener('visibilitychange',update)
+    return ()=>{
+      observer.disconnect()
+      document.removeEventListener('visibilitychange',update)
+    }
+  },[])
+
+  useEffect(()=>{
+    if(!playing||!visible||blocked)return
+    const timer=window.setInterval(()=>{
+      if(!start.current)setIndex(i=>(i+1)%slides.length)
+    },4000)
+    return ()=>window.clearInterval(timer)
+  },[index,playing,visible,blocked])
   return <section className="hero" id="home">
     <div className="hero-body">
       <div className="hero-copy">
@@ -143,7 +169,7 @@ export function Hero({browse}:{browse:Browse}) {
         'Prodhojmë kabllo prej bakri të pastër dhe granulat PVC në Shkup, Maqedonia e Veriut.')}</p>
         <a className="pill orange" href="#catalogue" onClick={browse}>{t('Explore catalogue','Каталог','Shfleto katalogun')}<ArrowDownRight size={21}/></a>
       </div>
-      <div className="hero-art" onTouchStart={e=>{
+      <div ref={art} className="hero-art" onTouchStart={e=>{
         const touch=e.touches[0]
         start.current=e.touches.length===1?{x:touch.clientX,y:touch.clientY}:null
       }} onTouchCancel={()=>{start.current=null}} onTouchEnd={e=>{
@@ -158,7 +184,12 @@ export function Hero({browse}:{browse:Browse}) {
       </div>
     </div>
     <div className="hero-bottom">
-      <Steps current={index} total={slides.length} onChange={setIndex}/>
+      <Steps current={index} total={slides.length} onChange={setIndex}>
+        <button className="round autoplay" onClick={()=>setPlaying(value=>!value)}
+          aria-label={playing?t('Pause slideshow','Паузирај слајдови','Ndalo prezantimin'):t('Play slideshow','Пушти слајдови','Luaj prezantimin')}>
+          {playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}
+        </button>
+      </Steps>
     </div>
   </section>
 }

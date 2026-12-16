@@ -57,7 +57,7 @@ export function App() {
   return <Language.Provider value={lang}>
     <Header setLang={setLang} browse={browse}/>
     <main>
-      <Hero browse={browse}/>
+      <Hero browse={browse} blocked={dialog!==null}/>
       <Catalogue filter={filter} change={setFilter} open={openProduct}/>
       <About/>
       <Factory open={tour}/>
