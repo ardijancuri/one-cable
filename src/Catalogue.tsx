@@ -108,7 +108,7 @@ export function ProductDetail({selection,select,quote}:{selection:Selection,sele
   const subject=t('Technical sheet for ','Технички лист за ','Fleta teknike për ')+selectionLabel(selection,lang)
   return <div className="product-detail">
     <div className={'detail-image '+(material?'sample':'')}>
-      <img alt={p.name[lang]} src={'/products/'+(material?'granulate':p.id)+'.webp'}/>
+      <img alt={p.name[lang]} src={'/products/'+p.id+'.webp'}/>
       <ShareProduct key={size} selection={selection}/>
       {!material&&<div className="diagram"><CrossSection count={coreCount}/>
         <div><strong>{size} mm²</strong><small>{p.illustratedCores && coreCount!==p.illustratedCores ? t('Image shows '+p.illustratedCores+' cores','На сликата има '+p.illustratedCores+' жили','Figura tregon '+p.illustratedCores+' përçues') : t('Product illustration','Илустрација на производот','Ilustrim i produktit')}</small></div>

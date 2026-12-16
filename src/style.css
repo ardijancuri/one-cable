@@ -75,6 +75,25 @@ header {position:sticky;top:0; z-index:10; height:var(--header);display:flex;ali
 .lang-menu {left:auto;right:-20px;min-width:172px}
 .hero {min-height:calc(100svh - var(--header));display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate;background:#fff;--bottom:clamp(95px,13.5svh,170px)}
 .hero-body {position:relative;flex:1;display:flex;align-items:center;min-height:max(41vw,495px);padding:clamp(46px,4.5vw,100px) var(--gutter) clamp(24px,2.2vw,50px)}
+/* Center the emblem in the full hero, including the slide controls. */
+@media (width > 760px) and (aspect-ratio > 9/11) and (forced-colors:none) {
+  .hero::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    pointer-events:none;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:min(43vw,72svh);
+    aspect-ratio:1;
+    background:
+      linear-gradient(105deg,#ffffff9c,#ffffff10 49%,white 98%),
+      radial-gradient(circle,#acb1b3 .75px,transparent 1.35px) 0 0 / 5px 5px;
+    -webkit-mask:url('/brand/copper.svg') center / contain no-repeat;
+    mask:url('/brand/copper.svg') center / contain no-repeat;
+  }
+}
 .hero-copy {position:relative;z-index:1;pointer-events:none}
 .hero-copy>* {pointer-events:auto}
 .hero-copy .kicker,.hero-copy p,.hero-copy .pill,.hero-bottom {animation:rise .78s cubic-bezier(.2,.7,.3,1) both}

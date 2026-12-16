@@ -10,7 +10,7 @@ dialog[open] {animation:rise .32s both}
 .detail-image {position:relative;display:grid;align-items:center;justify-items:end;background:var(--paper);overflow:hidden;border-radius:var(--card-radius)}
 .detail-image img {mix-blend-mode:multiply;width:96%}
 .detail-image small {display:block;margin-top:4px;font-size:12px;color:var(--gray)}
-.detail-image.sample img {height:100%;width:100%;object-fit:cover;position:absolute}
+.detail-image.sample img {width:80%;height:calc(100% - 72px);object-fit:contain;position:absolute;inset:60px 10% auto}
 .detail-body {padding:clamp(36px,4.7vw,72px) clamp(28px,3.5vw,58px) clamp(32px,3.8vw,68px)}
 .detail-body .kicker {font-size:11px;max-width:calc(100% - 44px)}
 .modal-inner h2 {font-size:clamp(34px,3.8vw,55px);margin:16px 0;letter-spacing:-.055em}
@@ -66,6 +66,7 @@ dialog.tour {width:min(1200px,92vw,130svh);background:#1e1f1f;color:white}
   .product-detail {display:block}
   .detail-image {height:clamp(130px,24svh,220px)}
   .detail-image img {height:95%;width:auto;max-height:23svh;object-fit:contain;object-position:right}
+  .detail-image.sample img {top:42px;height:calc(100% - 50px);object-position:center}
   .detail-image small {font-size:10px}
   .detail-body {padding:24px}
   .detail-body h2 {margin:10px 0}
